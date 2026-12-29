@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Image Processing Lab</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><h1>Digital Image Processing Lab</h1><p>MSI C361. Choose a unit and an operation, then download the result.</p></header>
+<nav class="tabs" id="tabs"></nav>
+<div class="wrap">
+  <aside class="card">
+    <label>Image <input type="file" id="file" accept="image/*"></label>
+    <div class="row"><button id="sample">Use sample image</button></div>
+    <label>Operation <select id="op"></select></label>
+    <div id="params"></div>
+    <p class="cap" id="status"></p>
+  </aside>
+  <main>
+    <section class="card"><div class="g2">
+      <div><img id="in" alt="Input image"><p class="cap">Input</p></div>
+      <div><img id="out" alt="Output image"><p class="cap">Output</p></div></div>
+      <table id="info"></table></section>
+    <section class="card"><h2>Download</h2><div class="row">
+      <button data-kind="png">Output as PNG</button><button data-kind="jpg">Output as JPG</button>
+      <button data-kind="pdf">PDF report</button><button data-kind="compressed" id="comp" hidden>Compressed file</button>
+      <button class="primary" id="zip">Whole unit (ZIP)</button></div>
+      <p class="cap">The ZIP runs every operation in the unit with default settings.</p></section>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
